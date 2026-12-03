@@ -1,4 +1,4 @@
-# Shared-ProbabilisticInundation
+# Probabilistic Inundation Depth Forecasting
 
 Probabilistic streamflow forecasting, hydraulic calibration and ensemble
 inundation results for the Song Lam basin, Vietnam.
