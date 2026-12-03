@@ -1,0 +1,73 @@
+{
+  "stations": [
+    "CA-YenThuong",
+    "CA-SonDiem",
+    "CA-HoaDuyet"
+  ],
+  "station_names": [
+    "Yen Thuong",
+    "Son Diem",
+    "Hoa Duyet"
+  ],
+  "time_step_hours": 3,
+  "time_grid_offset_hours": 1,
+  "lookback_hours": 720,
+  "recent_hours": 72,
+  "forecast_hours": 48,
+  "max_q_age_hours": 12,
+  "validation_start": "2024-01-01",
+  "validation_end": "2025-01-01",
+  "validation": {
+    "year": 2024
+  },
+  "test_event_prefixes": [
+    "E001",
+    "E009",
+    "E033",
+    "E023",
+    "E002"
+  ],
+  "data_file": "../../../Input/LSTM/data_3h.npz",
+  "split_file": "../../../Input/LSTM/splits_3h.npz",
+  "test_events_file": "../../../Input/LSTM/test_events_3h.json",
+  "output_dir": "../../../Results/LSTM/new_runs/paper_replication",
+  "ensemble_members": 20,
+  "evaluation_seed": 314159,
+  "cpu_threads": 4,
+  "model": {
+    "hidden_size": 64,
+    "static_embedding_size": 16,
+    "num_layers": 1,
+    "dropout": 0.1,
+    "covariance_rank": 3,
+    "correlation_shrinkage": 0.0,
+    "min_diagonal_std": 0.35,
+    "max_diagonal_std": 2.0,
+    "factor_limit": 1.5,
+    "initial_diagonal_std": 0.5
+  },
+  "training": {
+    "batch_size": 256,
+    "max_epochs": 30,
+    "patience": 31,
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "seed": 42,
+    "num_workers": 0,
+    "gradient_clip": 1.0,
+    "min_delta": 1e-05,
+    "final_refit": true,
+    "optimizer": "AdamW",
+    "scheduler": {
+      "name": "ReduceLROnPlateau",
+      "factor": 0.5,
+      "patience": 2,
+      "threshold": 0.0001,
+      "min_lr": 1e-05
+    }
+  },
+  "distribution": "Joint Gaussian standardized log-runoff; low-rank plus diagonal covariance. Raw diagonal standard deviation has a fixed lower bound of 0.35. Correlation shrinkage is zero.",
+  "forecast_protocol": "3-hour forecast origins at local hour 01 modulo 3; 16 direct lead times from 3 to 48 hours. Vietnam UTC+7.",
+  "holdout_protocol": "Five original held-out event intervals and their complete input/target support remain excluded from selection and final refit.",
+  "loss_protocol": "Exact masked joint Gaussian NLL per native target in unchanged standardized natural-log runoff. Plot post-epoch training and validation in evaluation mode. Online dropout-on training loss is saved separately."
+}
