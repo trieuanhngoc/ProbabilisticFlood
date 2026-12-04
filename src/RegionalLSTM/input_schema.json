@@ -1,0 +1,84 @@
+{
+  "station_ids": [
+    "CA-YenThuong",
+    "CA-SonDiem",
+    "CA-HoaDuyet"
+  ],
+  "static_feature_names": [
+    "latitude",
+    "longitude",
+    "log1p_area_km2",
+    "elevation_m",
+    "slope_deg",
+    "stream_gradient_m_per_km",
+    "forest_fraction",
+    "cropland_fraction",
+    "urban_fraction",
+    "clay_fraction",
+    "silt_fraction",
+    "sand_fraction"
+  ],
+  "basin_area_km2": [
+    23251.543032484056,
+    594.8704034592919,
+    1864.6658401123273
+  ],
+  "time_step_hours": 3,
+  "time_grid_offset_hours": 1,
+  "static_attribute_units": {
+    "latitude": "degrees north",
+    "longitude": "degrees east",
+    "log1p_area_km2": "natural log of (1 + area in km2)",
+    "elevation_m": "m",
+    "slope_deg": "degrees",
+    "stream_gradient_m_per_km": "m/km",
+    "forest_fraction": "fraction (0 to 1)",
+    "cropland_fraction": "fraction (0 to 1)",
+    "urban_fraction": "fraction (0 to 1)",
+    "clay_fraction": "fraction (0 to 1)",
+    "silt_fraction": "fraction (0 to 1)",
+    "sand_fraction": "fraction (0 to 1)"
+  },
+  "required_event_records": [
+    {
+      "event_id": "E001_20061004",
+      "event_start_local": "2006-09-28",
+      "event_end_local_exclusive": "2006-10-08",
+      "prefix": "E001",
+      "start_local": "2006-09-28",
+      "end_local": "2006-10-08"
+    },
+    {
+      "event_id": "E002_20071008",
+      "event_start_local": "2007-10-02",
+      "event_end_local_exclusive": "2007-10-12",
+      "prefix": "E002",
+      "start_local": "2007-10-02",
+      "end_local": "2007-10-12"
+    },
+    {
+      "event_id": "E009_20101018",
+      "event_start_local": "2010-10-12",
+      "event_end_local_exclusive": "2010-10-22",
+      "prefix": "E009",
+      "start_local": "2010-10-12",
+      "end_local": "2010-10-22"
+    },
+    {
+      "event_id": "E023_20201030",
+      "event_start_local": "2020-10-24",
+      "event_end_local_exclusive": "2020-11-03",
+      "prefix": "E023",
+      "start_local": "2020-10-24",
+      "end_local": "2020-11-03"
+    },
+    {
+      "event_id": "E033_20250930",
+      "event_start_local": "2025-09-24",
+      "event_end_local_exclusive": "2025-10-04",
+      "prefix": "E033",
+      "start_local": "2025-09-24",
+      "end_local": "2025-10-04"
+    }
+  ]
+}
